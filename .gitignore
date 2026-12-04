@@ -1,0 +1,14 @@
+/data/
+/drive/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+/openbank/static/briefing-cut-detail.json
+/openbank/static/calling-inventory.json
