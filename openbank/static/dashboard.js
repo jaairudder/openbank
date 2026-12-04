@@ -1625,9 +1625,11 @@ async function render(message = "") {
       query.set("task_limit", String(taskPreviewLimit));
       if (page === "briefing") query.set("briefing", "true");
       const data = await loadDashboard(query);
-      if (data.mode === "report") await addHistoricalBreakdown(data);
-      if (data.mode === "report" && ["dashboard", "payments"].includes(page)) await loadReconciliation(data, page === "payments");
-      if (page === "payments" && data.mode === "report") await loadObservedPaymentDays(data);
+      if (data.has_data !== false && data.mode === "report") {
+        await addHistoricalBreakdown(data);
+        if (["dashboard", "payments"].includes(page)) await loadReconciliation(data, page === "payments");
+        if (page === "payments") await loadObservedPaymentDays(data);
+      }
       if (navigation !== revision) return;
       updateFilters(data);
       if (data.has_data === false) {
