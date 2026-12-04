@@ -1,8 +1,0 @@
-*
-!Dockerfile
-!requirements.txt
-!openbank/
-!openbank/**
-openbank/**/__pycache__/
-openbank/**/*.pyc
-openbank/static/briefing-cut-detail.json
